@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      PORT: "4000"
+    ports:
+      - "127.0.0.1:4000:4000"
+
+  frontend:
+    build: ./frontend
+    env_file: ./frontend/.env
+    environment:
+      VITE_BACKEND_URL: http://localhost:4000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - backend
+
+  admin:
+    build: ./admin
+    env_file: ./admin/.env
+    environment:
+      VITE_BACKEND_URL: http://localhost:4000
+    ports:
+      - "127.0.0.1:5174:5174"
+    depends_on:
+      - backend
